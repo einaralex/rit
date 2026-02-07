@@ -12,7 +12,7 @@ import { useReadContract } from "wagmi";
 import { BLOG_ABI, BLOG_ADDRESS } from "./contracts";
 
 // Determine target chain based on environment
-const TARGET_CHAIN_ID = window.location.hostname === "localhost" ? 31337 : 1;
+const TARGET_CHAIN_ID = import.meta.env.VITE_CHAIN_ID ? parseInt(import.meta.env.VITE_CHAIN_ID) : 1;
 
 function usePostCount() {
   const { data } = useReadContract({
@@ -438,7 +438,7 @@ function CreatePostForm({ onSuccess }: { onSuccess: () => void }) {
       }
 
       const metadataJson = JSON.stringify(metadata);
-      const base64 = btoa(metadataJson);
+      const base64 = btoa(unescape(encodeURIComponent(metadataJson)));
       const uri = `data:application/json;base64,${base64}`;
 
       // Simple values for on-chain event (no crypto signing in browser)
